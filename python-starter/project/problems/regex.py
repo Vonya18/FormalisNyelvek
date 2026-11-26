@@ -24,11 +24,11 @@ COUNT_PATTERNS = [
     # 7. a PackageManager figyelmeztetései (W)
     HEAD + r'W PackageManager *:',
     # 8. ExoPlayer debug (D) sorok
-    HEAD + r'D [^:]*ExoPlayer[^:]*:',
+    HEAD + r'D .*ExoPlayer',
     # 9. .java pozíciót tartalmazó hibák és figyelmeztetések (E, W)
     HEAD + r'[EW] .*\.java:',
     # 10. a Thread szó az üzenetben (az első kettőspont, vagyis a tag után)
-    HEAD + r'[VDIWEFA] [^:]*:.*\bThread\b',
+    HEAD + r'[VDIWEFA] [^:]*:.*Thread',
 ]
 COUNT_REGEXES = [re.compile(pattern) for pattern in COUNT_PATTERNS]
 
